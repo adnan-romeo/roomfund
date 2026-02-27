@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Fund Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="panel" id="authGate">
+        <h2>Login</h2>
+        <p>Choose account type, then sign in to continue.</p>
+        <form id="loginForm" class="form-grid login-grid">
+          <label>
+            Account Type
+            <select id="loginRole" required>
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <label>
+            Username
+            <input id="loginUsername" type="text" value="username" required />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" value="password" required />
+          </label>
+          <button type="submit">Login</button>
+        </form>
+        <p class="hint">Default credentials: username / password</p>
+      </section>
+
+      <div id="appShell" class="hidden">
+      <header class="header">
+        <div>
+          <h1>Room Fund Tracker</h1>
+          <p>4 members • ৳50 per person every Friday</p>
+        </div>
+        <div class="admin-box">
+          <label class="toggle-row">
+            <input type="checkbox" id="adminToggle" />
+            <span>Admin mode</span>
+          </label>
+          <small id="sessionUser">Signed in: -</small>
+          <button type="button" id="logoutBtn" class="secondary">Logout</button>
+          <small>Local app for shared room use</small>
+        </div>
+      </header>
+
+      <section class="cards" id="summaryCards"></section>
+
+      <section class="panel" id="weeklyPanel"></section>
+
+      <section class="grid-two">
+        <article class="panel">
+          <h2>Submit Payment Request</h2>
+          <form id="paymentForm" class="form-grid">
+            <label>
+              Member
+              <select id="memberId" required></select>
+            </label>
+            <label>
+              Amount (৳)
+              <input type="number" id="paymentAmount" min="1" step="1" value="50" required />
+            </label>
+            <label>
+              Date
+              <input type="date" id="paymentDate" required />
+            </label>
+            <label>
+              Account Number
+              <input type="text" id="paymentAccount" placeholder="e.g. 01XXXXXXXXX" required />
+            </label>
+            <label>
+              Payment Method
+              <select id="paymentMethod" required>
+                <option value="">Choose method</option>
+                <option value="Bkash">Bkash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Rocket">Rocket</option>
+                <option value="Bank">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </label>
+            <label>
+              Transaction ID (optional)
+              <input type="text" id="paymentTxId" placeholder="If available" />
+            </label>
+            <label class="full-width">
+              Note (optional)
+              <input type="text" id="paymentNote" placeholder="Any note for admin" />
+            </label>
+            <button type="submit">Send Request</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <h2>Add Room Expense</h2>
+          <form id="expenseForm" class="form-grid">
+            <label>
+              Title
+              <input type="text" id="expenseTitle" placeholder="Electricity bill" required />
+            </label>
+            <label>
+              Amount (৳)
+              <input type="number" id="expenseAmount" min="1" step="1" required />
+            </label>
+            <label>
+              Date
+              <input type="date" id="expenseDate" required />
+            </label>
+            <label>
+              Category
+              <select id="expenseCategory" required>
+                <option value="Utilities">Utilities</option>
+                <option value="Food">Food</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              Paid By
+              <select id="expensePaidBy"></select>
+            </label>
+            <label class="full-width">
+              Note
+              <input type="text" id="expenseNote" placeholder="Optional details" />
+            </label>
+            <button type="submit">Add Expense</button>
+          </form>
+          <p class="hint">Only admin can add expense entries.</p>
+        </article>
+      </section>
+
+      <section class="panel" id="approvalsPanel">
+        <div class="panel-head">
+          <h2>Pending Payment Approvals</h2>
+          <span id="approvalHint" class="hint"></span>
+        </div>
+        <div id="approvalsList" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Ledger & History</h2>
+          <div class="filter-row">
+            <select id="historyTypeFilter">
+              <option value="all">All</option>
+              <option value="payment">Payments</option>
+              <option value="expense">Expenses</option>
+            </select>
+            <select id="historyMemberFilter">
+              <option value="all">All Members</option>
+            </select>
+          </div>
+        </div>
+        <div id="historyList" class="list"></div>
+      </section>
+
+      <section class="panel tools-panel">
+        <h2>Data Tools</h2>
+        <div class="tool-actions">
+          <button id="exportBtn" type="button">Export Backup</button>
+          <label class="import-label" for="importInput">Import Backup</label>
+          <input id="importInput" type="file" accept="application/json" />
+          <button id="resetBtn" class="danger" type="button">Reset All Data</button>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <template id="rowTemplate">
+      <div class="row-item"></div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
